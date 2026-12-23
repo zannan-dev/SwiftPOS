@@ -1,0 +1,19 @@
+# Build outputs & local artifacts
+build/
+dist/
+*.apk
+*.aab
+*.dex
+*.class
+
+# Keystores (never commit signing keys)
+*.keystore
+*.jks
+
+# Gradle / Android Studio local files
+.gradle/
+local.properties
+.idea/
+*.iml
+captures/
+.DS_Store
