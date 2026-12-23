@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SwiftPOS</string>
+    <string name="title_ticket">Ticket</string>
+    <string name="ticket_count_zero">0</string>
+    <string name="charge_label">CHARGE</string>
+    <string name="charge_amount_zero">₹0.00</string>
+    <string name="filter_all_items">All items</string>
+    <string name="sample_item_name">Black Tea</string>
+    <string name="sample_item_price">₹12.00</string>
+    <string name="cd_menu">Menu</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_add_customer">Add customer</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_search">Search items</string>
 </resources>
