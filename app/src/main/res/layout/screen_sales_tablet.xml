@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/screenSales"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5"
+    android:orientation="vertical">
+
+    <!-- Catalog Area (All items list/grid OR PAGE 1 5x4 custom grid) -->
+    <FrameLayout
+        android:id="@+id/itemsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#F5F5F5">
+
+        <!-- All Items List Mode Row -->
+        <LinearLayout
+            android:id="@+id/rowBlackTea"
+            android:layout_width="match_parent"
+            android:layout_height="68dp"
+            android:background="#FAFAFA"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="@drawable/fg_ripple_dark"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="18dp">
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:contentDescription="@string/sample_item_name"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_black_tea" />
+
+            <TextView
+                android:id="@+id/tvBlackTeaName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:text="@string/sample_item_name"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/tvBlackTeaPrice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/sample_item_price"
+                android:textColor="@color/text_dark"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <!-- All Items Grid Mode Tile -->
+        <FrameLayout
+            android:id="@+id/tileBlackTeaGrid"
+            android:layout_width="132dp"
+            android:layout_height="132dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="12dp"
+            android:background="#FFFFFF"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="@drawable/fg_ripple_dark"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/sample_item_name"
+                android:padding="8dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_black_tea" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_gravity="bottom"
+                android:background="@color/grid_scrim"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:text="@string/sample_item_name"
+                android:textColor="@color/white"
+                android:textSize="15sp" />
+        </FrameLayout>
+
+        <!-- PAGE 1 Custom 5x4 Grid (populated dynamically in MainActivity) -->
+        <LinearLayout
+            android:id="@+id/tabletPageGridHost"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#F5F5F5"
+            android:orientation="vertical"
+            android:padding="6dp"
+            android:visibility="gone" />
+
+        <!-- Empty Page 1 Onboarding Tooltip Card (matches a5j627.png) -->
+        <LinearLayout
+            android:id="@+id/tabletGridTooltip"
+            android:layout_width="290dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="56dp"
+            android:layout_marginTop="16dp"
+            android:background="@color/bg_white"
+            android:clickable="true"
+            android:elevation="10dp"
+            android:focusable="true"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="10dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:background="@drawable/bg_green_fab">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_touch_app" />
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:lineSpacingExtra="2dp"
+                    android:text="Add your most used items, categories, and discounts on the pages for fast access. Press and hold the grid to enter setup mode."
+                    android:textColor="@color/text_dark"
+                    android:textSize="12.5sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnTooltipLearnMore"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_gravity="end"
+                android:layout_marginTop="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="sans-serif-medium"
+                android:foreground="@drawable/fg_ripple_dark"
+                android:gravity="center"
+                android:letterSpacing="0.03"
+                android:paddingStart="8dp"
+                android:paddingEnd="4dp"
+                android:text="LEARN MORE"
+                android:textColor="@color/drawer_active_green"
+                android:textSize="12.5sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Bottom Page Tabs -->
+    <View
+        android:id="@+id/salesFilterBotDiv"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider_gray" />
+
+    <!-- Normal Mode Bottom Bar: PAGE 1 | list icon -->
+    <LinearLayout
+        android:id="@+id/tabletBottomTabs"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:background="@color/bg_white"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/tabPage1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="@drawable/fg_ripple_dark"
+            android:orientation="vertical">
+
+            <View
+                android:id="@+id/indicatorPage1"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="@android:color/transparent" />
+
+            <TextView
+                android:id="@+id/tvTabPage1"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:letterSpacing="0.03"
+                android:text="PAGE 1"
+                android:textColor="@color/icon_gray"
+                android:textSize="13.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tabAllItemsIcon"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="@drawable/fg_ripple_dark"
+            android:orientation="vertical">
+
+            <View
+                android:id="@+id/indicatorAllItems"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="@color/drawer_active_green" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <ImageView
+                    android:id="@+id/ivTabAllItems"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_drawer_items" />
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Setup Mode Bottom Bar: PAGE 1 v | + ADD PAGE -->
+    <LinearLayout
+        android:id="@+id/tabletSetupBottomTabs"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:background="@color/bg_white"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/tabSetupPage1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="@drawable/fg_ripple_dark"
+            android:orientation="vertical">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="@color/drawer_active_green" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvSetupPageName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.03"
+                    android:text="PAGE 1"
+                    android:textColor="@color/drawer_active_green"
+                    android:textSize="13.5sp" />
+
+                <ImageView
+                    android:id="@+id/ivSetupPageDrop"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="2dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_arrow_drop_down" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="@color/divider_gray" />
+
+        <TextView
+            android:id="@+id/tabAddPage"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="sans-serif-medium"
+            android:foreground="@drawable/fg_ripple_dark"
+            android:gravity="center"
+            android:letterSpacing="0.03"
+            android:text="+ ADD PAGE"
+            android:textColor="@color/icon_gray"
+            android:textSize="13sp" />
+    </LinearLayout>
+</LinearLayout>

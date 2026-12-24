@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="140dp"
+    android:height="268dp"
+    android:viewportWidth="140"
+    android:viewportHeight="268">
+    <!-- Phone body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M22,6H118C128,6 134,12 134,22V246C134,256 128,262 118,262H22C12,262 6,256 6,246V22C6,12 12,6 22,6Z"
+        android:strokeColor="#B0B0B0"
+        android:strokeWidth="2" />
+    <!-- Top speaker/cameras -->
+    <path android:fillColor="#D0D0D0" android:pathData="M56,14H84A2,2 0 0,1 84,18H56A2,2 0 0,1 56,14ZM22,16m-2,0a2,2 0 1,0 4,0a2,2 0 1,0 -4,0M34,16m-2,0a2,2 0 1,0 4,0a2,2 0 1,0 -4,0M114,16m-2.5,0a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0" />
+    <!-- Status bar -->
+    <path android:fillColor="#757575" android:pathData="M11,24H129V34H11Z" />
+    <!-- Toolbar -->
+    <path android:fillColor="#8C8C8C" android:pathData="M11,34H129V56H11Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M18,43H26V45H18ZM18,47H26V49H18ZM36,43H56V47H36ZM60,41H68V49H60Z" />
+    <!-- Split charge bar -->
+    <path android:fillColor="#9E9E9E" android:pathData="M15,62H69V82H15ZM71,62H125V82H71Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M34,71H50V73H34ZM88,69H108V71H88ZM86,74H110V76H86Z" />
+    <!-- Filter bar -->
+    <path android:fillColor="#FFFFFF" android:pathData="M11,88H129V106H11Z" android:strokeColor="#E0E0E0" android:strokeWidth="1" />
+    <path android:fillColor="#BDBDBD" android:pathData="M18,96H48V99H18ZM96,93H104V101H96ZM114,93H120V99H114Z" />
+    <!-- 3x4 Grid tiles -->
+    <path android:fillColor="#E0E0E0" android:pathData="M14,112H48V146H14ZM53,112H87V146H53ZM92,112H126V146H92ZM14,151H48V185H14ZM53,151H87V185H53ZM92,151H126V185H92ZM14,190H48V224H14ZM53,190H87V224H53ZM92,190H126V224H92ZM14,229H48V254H14ZM53,229H87V254H53ZM92,229H126V254H92Z" />
+    <!-- Tile label lines -->
+    <path android:fillColor="#757575" android:pathData="M20,126H42V128H20ZM24,131H38V133H24ZM59,126H81V128H59ZM63,131H77V133H63ZM98,126H120V128H98ZM102,131H116V133H102ZM20,165H42V167H20ZM24,170H38V172H24ZM59,165H81V167H59ZM63,170H77V172H63ZM98,165H120V167H98ZM102,170H116V172H102ZM20,204H42V206H20ZM24,209H38V211H24ZM59,204H81V206H59ZM63,209H77V211H63ZM98,204H120V206H98ZM102,209H116V211H102Z" />
+</vector>

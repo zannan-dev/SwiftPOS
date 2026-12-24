@@ -13,4 +13,68 @@
     <string name="cd_add_customer">Add customer</string>
     <string name="cd_more_options">More options</string>
     <string name="cd_search">Search items</string>
+    <string name="drawer_owner">Owner</string>
+    <string name="drawer_pos">POS 1</string>
+    <string name="drawer_shop">BadShop</string>
+    <string name="drawer_sales">Sales</string>
+    <string name="drawer_receipts">Receipts</string>
+    <string name="drawer_items">Items</string>
+    <string name="drawer_settings">Settings</string>
+    <string name="drawer_back_office">Back office</string>
+    <string name="drawer_apps">Apps</string>
+    <string name="drawer_support">Support</string>
+    <string name="drawer_version">v.2.79</string>
+
+    <!-- Receipts screen -->
+    <string name="search_hint">Search</string>
+    <string name="receipts_sample_date">Tuesday, December 22, 2026</string>
+    <string name="receipt_1_amount">₹48.00</string>
+    <string name="receipt_1_time">1:11 AM</string>
+    <string name="receipt_1_number">#1-0002</string>
+    <string name="receipt_2_amount">₹36.00</string>
+    <string name="receipt_2_time">1:10 AM</string>
+    <string name="receipt_2_number">#1-0001</string>
+
+    <!-- Items screen -->
+    <string name="items_row_items">Items</string>
+    <string name="items_row_categories">Categories</string>
+    <string name="items_row_modifiers">Modifiers</string>
+    <string name="items_row_discounts">Discounts</string>
+
+    <!-- Settings screen -->
+    <string name="settings_row_printers">Printers</string>
+    <string name="settings_row_taxes">Taxes</string>
+    <string name="settings_row_general">General</string>
+    <string name="settings_account_email">owner@example.com</string>
+    <string name="action_sign_out">SIGN OUT</string>
+
+    <!-- Support screen -->
+    <string name="support_row_help">Help</string>
+    <string name="support_row_legal">Legal information</string>
+    <string name="support_row_account">Account</string>
+
+    <!-- Ticket overflow menu -->
+    <string name="menu_clear_ticket">Clear ticket</string>
+    <string name="menu_sync">Sync</string>
+    <string name="ticket_total">Total</string>
+
+    <!-- Add customer screen -->
+    <string name="title_add_customer">Add customer to ticket</string>
+    <string name="action_add_new_customer">ADD NEW CUSTOMER</string>
+    <string name="empty_recent_customers">Your most recent customers will show up here</string>
+
+    <!-- Create customer screen -->
+    <string name="title_create_customer">Create customer</string>
+    <string name="action_save">SAVE</string>
+    <string name="hint_name">Name</string>
+    <string name="error_blank">This field cannot be blank</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_phone">Phone</string>
+    <string name="hint_address">Address</string>
+    <string name="hint_city">City</string>
+    <string name="hint_state">State</string>
+    <string name="hint_postal_code">Postal code</string>
+    <string name="hint_country">Country</string>
+    <string name="hint_customer_code">Customer code</string>
+    <string name="hint_note">Note</string>
 </resources>

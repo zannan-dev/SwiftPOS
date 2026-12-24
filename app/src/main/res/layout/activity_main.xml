@@ -1,246 +1,478 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_white"
-    android:orientation="vertical">
+    android:background="@color/bg_white">
 
-    <!-- Status bar spacer filled with dark green on Android 15 edge-to-edge -->
-    <View
-        android:id="@+id/statusBarSpacer"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:background="@color/status_bar_green" />
-
-    <!-- Green Top App Bar -->
+    <!-- Main Screen Shell -->
     <LinearLayout
-        android:id="@+id/topBar"
+        android:id="@+id/mainContent"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:background="@color/toolbar_green"
-        android:elevation="4dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="6dp"
-        android:paddingEnd="4dp">
-
-        <!-- Hamburger Menu -->
-        <ImageView
-            android:id="@+id/btnMenu"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:contentDescription="@string/cd_menu"
-            android:padding="12dp"
-            android:src="@drawable/ic_menu" />
-
-        <!-- Title: Ticket -->
-        <TextView
-            android:id="@+id/tvTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:fontFamily="sans-serif-medium"
-            android:text="@string/title_ticket"
-            android:textColor="@color/white"
-            android:textSize="20sp" />
-
-        <!-- Ticket Receipt Count Badge -->
-        <FrameLayout
-            android:id="@+id/ticketBadge"
-            android:layout_width="22dp"
-            android:layout_height="26dp"
-            android:layout_marginStart="14dp">
-
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_ticket_badge" />
-
-            <TextView
-                android:id="@+id/tvTicketCount"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="@string/ticket_count_zero"
-                android:textColor="@color/white"
-                android:textSize="13sp" />
-        </FrameLayout>
-
-        <View
-            android:layout_width="0dp"
-            android:layout_height="1dp"
-            android:layout_weight="1" />
-
-        <!-- Notifications Bell -->
-        <ImageView
-            android:id="@+id/btnNotifications"
-            android:layout_width="46dp"
-            android:layout_height="48dp"
-            android:contentDescription="@string/cd_notifications"
-            android:padding="11dp"
-            android:src="@drawable/ic_bell" />
-
-        <!-- Add Customer -->
-        <ImageView
-            android:id="@+id/btnAddCustomer"
-            android:layout_width="46dp"
-            android:layout_height="48dp"
-            android:contentDescription="@string/cd_add_customer"
-            android:padding="11dp"
-            android:src="@drawable/ic_person_add" />
-
-        <!-- Overflow Menu -->
-        <ImageView
-            android:id="@+id/btnMore"
-            android:layout_width="40dp"
-            android:layout_height="48dp"
-            android:contentDescription="@string/cd_more_options"
-            android:padding="8dp"
-            android:src="@drawable/ic_more_vert" />
-    </LinearLayout>
-
-    <!-- Primary CHARGE Banner -->
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/bg_white"
-        android:paddingStart="16dp"
-        android:paddingTop="14dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="14dp">
-
-        <LinearLayout
-            android:id="@+id/btnCharge"
-            android:layout_width="match_parent"
-            android:layout_height="76dp"
-            android:background="@drawable/bg_charge_btn"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-medium"
-                android:letterSpacing="0.03"
-                android:text="@string/charge_label"
-                android:textColor="@color/charge_btn_text"
-                android:textSize="16sp" />
-
-            <TextView
-                android:id="@+id/tvChargeAmount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:fontFamily="sans-serif-medium"
-                android:text="@string/charge_amount_zero"
-                android:textColor="@color/charge_btn_text"
-                android:textSize="16sp" />
-        </LinearLayout>
-    </FrameLayout>
-
-    <!-- Top divider above filter bar -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/divider_gray" />
-
-    <!-- Category Dropdown & Search Row -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:background="@color/bg_white"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <LinearLayout
-            android:id="@+id/categorySelector"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="16dp"
-            android:paddingEnd="14dp">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/filter_all_items"
-                android:textColor="@color/text_dark"
-                android:textSize="16sp" />
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_arrow_drop_down" />
-        </LinearLayout>
-
-        <!-- Vertical divider -->
-        <View
-            android:layout_width="1dp"
-            android:layout_height="match_parent"
-            android:background="@color/divider_gray" />
-
-        <!-- Search Icon Button -->
-        <ImageView
-            android:id="@+id/btnSearch"
-            android:layout_width="56dp"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/cd_search"
-            android:padding="17dp"
-            android:src="@drawable/ic_search" />
-    </LinearLayout>
-
-    <!-- Bottom divider below filter bar -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/divider_gray" />
-
-    <!-- Item List Area -->
-    <LinearLayout
-        android:id="@+id/itemsContainer"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="match_parent"
         android:background="@color/bg_white"
         android:orientation="vertical">
 
-        <!-- Single sample row: Black Tea -->
-        <LinearLayout
+        <!-- Status bar spacer filled with dark green on Android 15 edge-to-edge -->
+        <View
+            android:id="@+id/statusBarSpacer"
             android:layout_width="match_parent"
-            android:layout_height="68dp"
+            android:layout_height="0dp"
+            android:background="@color/status_bar_green" />
+
+        <!-- Shared Green Top App Bar -->
+        <LinearLayout
+            android:id="@+id/topBar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@color/toolbar_green"
+            android:elevation="4dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="14dp"
-            android:paddingEnd="16dp">
+            android:paddingStart="6dp"
+            android:paddingEnd="4dp">
 
             <ImageView
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:contentDescription="@string/sample_item_name"
-                android:scaleType="centerCrop"
-                android:src="@drawable/img_black_tea" />
+                android:id="@+id/btnMenu"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:clickable="true"
+                android:contentDescription="@string/cd_menu"
+                android:focusable="true"
+                android:foreground="@drawable/fg_ripple_borderless"
+                android:padding="12dp"
+                android:src="@drawable/ic_menu" />
 
             <TextView
-                android:layout_width="0dp"
+                android:id="@+id/tvTitle"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:fontFamily="sans-serif-medium"
+                android:foreground="@drawable/fg_ripple_light"
+                android:text="@string/title_ticket"
+                android:textColor="@color/white"
+                android:textSize="20sp" />
+
+            <FrameLayout
+                android:id="@+id/ticketBadge"
+                android:layout_width="22dp"
+                android:layout_height="26dp"
                 android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:text="@string/sample_item_name"
-                android:textColor="@color/text_dark"
-                android:textSize="16sp" />
+                android:foreground="@drawable/fg_ripple_light">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_ticket_badge" />
+
+                <TextView
+                    android:id="@+id/tvTicketCount"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="@string/ticket_count_zero"
+                    android:textColor="@color/white"
+                    android:textSize="13sp" />
+            </FrameLayout>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:id="@+id/salesToolbarActions"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/btnNotifications"
+                    android:layout_width="46dp"
+                    android:layout_height="48dp"
+                    android:clickable="true"
+                    android:contentDescription="@string/cd_notifications"
+                    android:focusable="true"
+                    android:foreground="@drawable/fg_ripple_borderless"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_bell" />
+
+                <ImageView
+                    android:id="@+id/btnAddCustomer"
+                    android:layout_width="46dp"
+                    android:layout_height="48dp"
+                    android:clickable="true"
+                    android:contentDescription="@string/cd_add_customer"
+                    android:focusable="true"
+                    android:foreground="@drawable/fg_ripple_borderless"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_person_add" />
+
+                <ImageView
+                    android:id="@+id/btnMore"
+                    android:layout_width="40dp"
+                    android:layout_height="48dp"
+                    android:clickable="true"
+                    android:contentDescription="@string/cd_more_options"
+                    android:focusable="true"
+                    android:foreground="@drawable/fg_ripple_borderless"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_more_vert" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Content screens container -->
+        <FrameLayout
+            android:id="@+id/screenContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <include layout="@layout/screen_sales" />
+            <include layout="@layout/screen_receipts" />
+            <include layout="@layout/screen_items" />
+            <include layout="@layout/screen_settings" />
+            <include layout="@layout/screen_support" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Dimmed Scrim behind Drawer -->
+    <View
+        android:id="@+id/drawerScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:background="@color/drawer_scrim"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone" />
+
+    <!-- Left Navigation Drawer -->
+    <LinearLayout
+        android:id="@+id/drawerPanel"
+        android:layout_width="280dp"
+        android:layout_height="match_parent"
+        android:background="@color/bg_white"
+        android:clickable="true"
+        android:elevation="16dp"
+        android:focusable="true"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <View
+            android:id="@+id/drawerStatusSpacer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:background="@color/status_bar_green" />
+
+        <!-- Green Layered Drawer Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="112dp"
+            android:background="@drawable/bg_drawer_header"
+            android:gravity="bottom"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="14dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/sample_item_price"
-                android:textColor="@color/text_dark"
-                android:textSize="16sp" />
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/drawer_owner"
+                android:textColor="@color/white"
+                android:textSize="17sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/drawer_pos"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/drawer_shop"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
         </LinearLayout>
+
+        <!-- Primary Navigation Items -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
+
+            <LinearLayout
+                android:id="@+id/drawerItemSales"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@color/drawer_active_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="@drawable/fg_ripple_dark"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ImageView
+                    android:id="@+id/ivDrawerSales"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_drawer_sales" />
+
+                <TextView
+                    android:id="@+id/tvDrawerSales"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="30dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/drawer_sales"
+                    android:textColor="@color/drawer_active_green"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/drawerItemReceipts"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="@drawable/fg_ripple_dark"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ImageView
+                    android:id="@+id/ivDrawerReceipts"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_drawer_receipts" />
+
+                <TextView
+                    android:id="@+id/tvDrawerReceipts"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="30dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/drawer_receipts"
+                    android:textColor="@color/text_dark"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/drawerItemItems"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="@drawable/fg_ripple_dark"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ImageView
+                    android:id="@+id/ivDrawerItems"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_drawer_items" />
+
+                <TextView
+                    android:id="@+id/tvDrawerItems"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="30dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/drawer_items"
+                    android:textColor="@color/text_dark"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/drawerItemSettings"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="@drawable/fg_ripple_dark"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ImageView
+                    android:id="@+id/ivDrawerSettings"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_drawer_settings" />
+
+                <TextView
+                    android:id="@+id/tvDrawerSettings"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="30dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/drawer_settings"
+                    android:textColor="@color/text_dark"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider_gray" />
+
+        <!-- Secondary Navigation Items -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
+
+            <LinearLayout
+                android:id="@+id/drawerItemBackOffice"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="@drawable/fg_ripple_dark"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_drawer_back_office" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="30dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/drawer_back_office"
+                    android:textColor="@color/text_dark"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/drawerItemApps"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="@drawable/fg_ripple_dark"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_drawer_apps" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="30dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/drawer_apps"
+                    android:textColor="@color/text_dark"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/drawerItemSupport"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="@drawable/fg_ripple_dark"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <ImageView
+                    android:id="@+id/ivDrawerSupport"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_drawer_support" />
+
+                <TextView
+                    android:id="@+id/tvDrawerSupport"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="30dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/drawer_support"
+                    android:textColor="@color/text_dark"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="16dp"
+            android:paddingBottom="16dp"
+            android:text="@string/drawer_version"
+            android:textColor="@color/drawer_version"
+            android:textSize="13sp" />
     </LinearLayout>
-</LinearLayout>
+
+    <!-- Full-screen UI overlays matching reference screenshots (bottom to top z-order) -->
+    <include layout="@layout/screen_ticket_detail" />
+    <include layout="@layout/screen_add_customer" />
+    <include layout="@layout/screen_create_customer" />
+    <include layout="@layout/screen_payment" />
+    <include layout="@layout/screen_split_payment" />
+    <include layout="@layout/screen_payment_done" />
+    <include layout="@layout/screen_printers" />
+    <include layout="@layout/screen_create_printer" />
+    <include layout="@layout/screen_taxes" />
+    <include layout="@layout/screen_create_tax" />
+    <include layout="@layout/screen_general" />
+    <include layout="@layout/screen_item_layout" />
+    <include layout="@layout/screen_items_list" />
+    <include layout="@layout/screen_categories" />
+    <include layout="@layout/screen_edit_category" />
+    <include layout="@layout/screen_edit_item" />
+    <include layout="@layout/screen_receipt_detail" />
+    <include layout="@layout/screen_refund" />
+    <include layout="@layout/screen_add_item" />
+    <include layout="@layout/popup_ticket_menu" />
+    <include layout="@layout/popup_receipt_menu" />
+    <include layout="@layout/popup_sales_categories" />
+    <include layout="@layout/popup_items_filter" />
+    <include layout="@layout/dialog_clear_ticket" />
+    <include layout="@layout/dialog_delete_item" />
+</FrameLayout>

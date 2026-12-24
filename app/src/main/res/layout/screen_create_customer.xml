@@ -1,0 +1,526 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/screenCreateCustomer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_white"
+    android:clickable="true"
+    android:focusable="true"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Dark green status bar spacer -->
+        <View
+            android:id="@+id/createCustStatusSpacer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:background="@color/status_bar_green" />
+
+        <!-- White Top App Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@color/bg_white"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="6dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:id="@+id/btnCreateCustBack"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:clickable="true"
+                android:contentDescription="@null"
+                android:focusable="true"
+                android:foreground="@drawable/fg_ripple_dark"
+                android:padding="12dp"
+                android:src="@drawable/ic_arrow_back_gray" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/title_create_customer"
+                android:textColor="@color/text_dark"
+                android:textSize="20sp" />
+
+            <TextView
+                android:id="@+id/btnCreateCustSave"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="sans-serif-medium"
+                android:foreground="@drawable/fg_ripple_dark"
+                android:gravity="center"
+                android:letterSpacing="0.03"
+                android:paddingStart="12dp"
+                android:paddingEnd="4dp"
+                android:text="@string/action_save"
+                android:textColor="@color/drawer_active_green"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider_gray" />
+
+        <!-- Scrollable Form -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="14dp"
+                android:paddingBottom="32dp">
+
+                <!-- 1. Name (with blank validation error state) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:orientation="horizontal"
+                    android:paddingEnd="16dp">
+
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="44dp"
+                        android:contentDescription="@null"
+                        android:paddingStart="17dp"
+                        android:paddingTop="11dp"
+                        android:paddingEnd="17dp"
+                        android:paddingBottom="11dp"
+                        android:src="@drawable/ic_form_person" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <EditText
+                            android:id="@+id/etCustName"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:background="@android:color/transparent"
+                            android:hint="@string/hint_name"
+                            android:inputType="textPersonName|textCapWords"
+                            android:maxLines="1"
+                            android:paddingBottom="4dp"
+                            android:textColor="@color/text_dark"
+                            android:textColorHint="@color/icon_gray"
+                            android:textSize="16sp" />
+
+                        <View
+                            android:id="@+id/lineCustName"
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/input_underline" />
+
+                        <TextView
+                            android:id="@+id/tvNameError"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/error_blank"
+                            android:textColor="@color/error_red"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 2. Email -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="top"
+                    android:orientation="horizontal"
+                    android:paddingEnd="16dp">
+
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="44dp"
+                        android:contentDescription="@null"
+                        android:paddingStart="17dp"
+                        android:paddingTop="11dp"
+                        android:paddingEnd="17dp"
+                        android:paddingBottom="11dp"
+                        android:src="@drawable/ic_form_email" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <EditText
+                            android:id="@+id/etCustEmail"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:background="@android:color/transparent"
+                            android:hint="@string/hint_email"
+                            android:inputType="textEmailAddress"
+                            android:maxLines="1"
+                            android:paddingBottom="4dp"
+                            android:textColor="@color/text_dark"
+                            android:textColorHint="@color/icon_gray"
+                            android:textSize="16sp" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/input_underline" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 3. Phone -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="top"
+                    android:orientation="horizontal"
+                    android:paddingEnd="16dp">
+
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="44dp"
+                        android:contentDescription="@null"
+                        android:paddingStart="17dp"
+                        android:paddingTop="11dp"
+                        android:paddingEnd="17dp"
+                        android:paddingBottom="11dp"
+                        android:src="@drawable/ic_form_phone" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <EditText
+                            android:id="@+id/etCustPhone"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:background="@android:color/transparent"
+                            android:hint="@string/hint_phone"
+                            android:inputType="phone"
+                            android:maxLines="1"
+                            android:paddingBottom="4dp"
+                            android:textColor="@color/text_dark"
+                            android:textColorHint="@color/icon_gray"
+                            android:textSize="16sp" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/input_underline" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 4. Address -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="top"
+                    android:orientation="horizontal"
+                    android:paddingEnd="16dp">
+
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="44dp"
+                        android:contentDescription="@null"
+                        android:paddingStart="17dp"
+                        android:paddingTop="11dp"
+                        android:paddingEnd="17dp"
+                        android:paddingBottom="11dp"
+                        android:src="@drawable/ic_form_location" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <EditText
+                            android:id="@+id/etCustAddress"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:background="@android:color/transparent"
+                            android:hint="@string/hint_address"
+                            android:inputType="textPostalAddress|textCapWords"
+                            android:maxLines="1"
+                            android:paddingBottom="4dp"
+                            android:textColor="@color/text_dark"
+                            android:textColorHint="@color/icon_gray"
+                            android:textSize="16sp" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/input_underline" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 5. City -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="56dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:orientation="vertical">
+
+                    <EditText
+                        android:id="@+id/etCustCity"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:background="@android:color/transparent"
+                        android:hint="@string/hint_city"
+                        android:inputType="textCapWords"
+                        android:maxLines="1"
+                        android:paddingBottom="4dp"
+                        android:textColor="@color/text_dark"
+                        android:textColorHint="@color/icon_gray"
+                        android:textSize="16sp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/input_underline" />
+                </LinearLayout>
+
+                <!-- 6. State -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="56dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:orientation="vertical">
+
+                    <EditText
+                        android:id="@+id/etCustState"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:background="@android:color/transparent"
+                        android:hint="@string/hint_state"
+                        android:inputType="textCapWords"
+                        android:maxLines="1"
+                        android:paddingBottom="4dp"
+                        android:textColor="@color/text_dark"
+                        android:textColorHint="@color/icon_gray"
+                        android:textSize="16sp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/input_underline" />
+                </LinearLayout>
+
+                <!-- 7. Postal code -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="56dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:orientation="vertical">
+
+                    <EditText
+                        android:id="@+id/etCustPostal"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:background="@android:color/transparent"
+                        android:hint="@string/hint_postal_code"
+                        android:inputType="textPostalAddress"
+                        android:maxLines="1"
+                        android:paddingBottom="4dp"
+                        android:textColor="@color/text_dark"
+                        android:textColorHint="@color/icon_gray"
+                        android:textSize="16sp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/input_underline" />
+                </LinearLayout>
+
+                <!-- 8. Country dropdown selector -->
+                <LinearLayout
+                    android:id="@+id/rowCountryPicker"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="56dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="@drawable/fg_ripple_dark"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvSelectedCountry"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/hint_country"
+                            android:textColor="@color/icon_gray"
+                            android:textSize="16sp" />
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_arrow_drop_down" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/input_underline" />
+                </LinearLayout>
+
+                <!-- 9. Customer code -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="top"
+                    android:orientation="horizontal"
+                    android:paddingEnd="16dp">
+
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="44dp"
+                        android:contentDescription="@null"
+                        android:paddingStart="17dp"
+                        android:paddingTop="11dp"
+                        android:paddingEnd="17dp"
+                        android:paddingBottom="11dp"
+                        android:src="@drawable/ic_form_barcode" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <EditText
+                            android:id="@+id/etCustCode"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:background="@android:color/transparent"
+                            android:hint="@string/hint_customer_code"
+                            android:inputType="text"
+                            android:maxLines="1"
+                            android:paddingBottom="4dp"
+                            android:textColor="@color/text_dark"
+                            android:textColorHint="@color/icon_gray"
+                            android:textSize="16sp" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/input_underline" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 10. Note -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="top"
+                    android:orientation="horizontal"
+                    android:paddingEnd="16dp">
+
+                    <ImageView
+                        android:layout_width="56dp"
+                        android:layout_height="44dp"
+                        android:contentDescription="@null"
+                        android:paddingStart="17dp"
+                        android:paddingTop="11dp"
+                        android:paddingEnd="17dp"
+                        android:paddingBottom="11dp"
+                        android:src="@drawable/ic_form_note" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <EditText
+                            android:id="@+id/etCustNote"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:background="@android:color/transparent"
+                            android:hint="@string/hint_note"
+                            android:inputType="textCapSentences"
+                            android:maxLines="3"
+                            android:paddingBottom="4dp"
+                            android:textColor="@color/text_dark"
+                            android:textColorHint="@color/icon_gray"
+                            android:textSize="16sp" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/input_underline" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </LinearLayout>
+
+    <!-- Country Picker Overlay Dropdown (matches aafayj.png) -->
+    <FrameLayout
+        android:id="@+id/countryDropdownOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="56dp"
+            android:layout_marginTop="56dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
+            android:background="@color/bg_white"
+            android:elevation="12dp">
+
+            <LinearLayout
+                android:id="@+id/countryListContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp" />
+        </ScrollView>
+    </FrameLayout>
+</FrameLayout>
