@@ -1,6 +1,6 @@
-# SwiftPOS Preview
-Android checkout prototype based on develop. Ten demo products support English and Malayalam search, exact SKU entry, quantity editing, session stock, and mixed baskets. Long-press a product to enter a quantity. Use the payment screen for simulations only. This checkout does not write to the legacy sample receipts or item manager. No persistent inventory or payment processing.
+# SwiftPOS Counter
+Open app/src/main/assets/SwiftPOS.html in a current desktop browser. The Android build packages the same offline file in a local WebView. Use an updated Android System WebView. Back from checkout opens an option for the original Android prototype. The classic screens have separate demo data.
 
-Run ./build_apk.sh with SDK 35 and JDK 17. The script uses a separate preview package so an existing SwiftPOS app can remain installed. GitHub Actions runs the tests and builds the preview on pushes to gpt.
+This is a single-device demonstration. Use one window. Storage is local to the app or browser profile and file location, may be cleared, and is not synchronized. Payments and full refunds are simulations. No GST invoice, payment collection, or printer driver is provided. Desktop printing uses the browser.
 
-[Market review and validation plan](docs/kerala-pos-ux.md)
+The build script requires SDK 35 and JDK 17. The gpt workflow signs with a temporary debug key. The Java tests cover the classic prototype. See docs/kerala-pos-ux.md for initial research.

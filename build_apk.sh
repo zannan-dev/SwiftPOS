@@ -30,8 +30,9 @@ echo "[2/6] Linking resources and generating R.java..."
     -o "$BUILD_DIR/unsigned_base.apk" \
     -I "$ANDROID_JAR" \
     --manifest "$MANIFEST" \
+    -A "$PROJECT_DIR/app/src/main/assets" \
     --java "$GEN_DIR" \
-    --rename-manifest-package com.example.swiftpos.preview \
+    --rename-manifest-package com.example.swiftpos.counter \
     --min-sdk-version 24 \
     --target-sdk-version 35 \
     --version-code 1 \

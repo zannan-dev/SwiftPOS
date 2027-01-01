@@ -22,6 +22,10 @@ jobs:
           if [[ ! -x "$ANDROID_HOME/build-tools/35.0.0/aapt2" || ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ]]; then
             sdkmanager "platforms;android-35" "build-tools;35.0.0"
           fi
+      - name: Test counter at three viewport sizes
+        run: |
+          python3 -m pip install playwright
+          python3 tests/counter.py
       - name: Test checkout rules
         run: |
           mkdir -p build/test-classes
@@ -35,5 +39,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: SwiftPOS-gpt-APK
-          path: dist/SwiftPOS-v1.0.apk
+          path: |
+            dist/SwiftPOS-v1.0.apk
+            counter-*.png
           if-no-files-found: error

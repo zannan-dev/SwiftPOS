@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">SwiftPOS Preview</string>
+    <string name="app_name">SwiftPOS Counter</string>
     <string name="title_ticket">Cart</string>
     <string name="ticket_count_zero">0</string>
     <string name="charge_label">Pay</string>
