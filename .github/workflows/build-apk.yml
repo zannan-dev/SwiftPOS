@@ -1,0 +1,33 @@
+name: Build SwiftPOS APK
+on:
+  push:
+    branches:
+      - build/swiftpos-apk
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Run POS engine tests
+        run: |
+          mkdir -p build/test-classes
+          javac -d build/test-classes app/src/main/java/com/example/swiftpos/PosEngine.java tests/PosEngineTest.java
+          java -cp build/test-classes com.example.swiftpos.PosEngineTest
+      - name: Build signed debug APK
+        run: ./build_apk.sh
+      - name: Verify APK signature
+        run: "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose dist/SwiftPOS-v1.0.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SwiftPOS-APK
+          path: dist/SwiftPOS-v1.0.apk
+          if-no-files-found: error
