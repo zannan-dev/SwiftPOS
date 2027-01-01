@@ -25,7 +25,8 @@ jobs:
       - name: Build signed debug APK
         run: ./build_apk.sh
       - name: Verify APK signature
-        run: "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose dist/SwiftPOS-v1.0.apk
+        run: |
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose dist/SwiftPOS-v1.0.apk
       - uses: actions/upload-artifact@v4
         with:
           name: SwiftPOS-APK
