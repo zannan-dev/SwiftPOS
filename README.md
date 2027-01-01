@@ -1,17 +1,6 @@
-# SwiftPOS (`develop` branch — UI Only)
+# SwiftPOS Preview
+Android checkout prototype based on develop. Ten demo products support English and Malayalam search, exact SKU entry, quantity editing, session stock, and mixed baskets. Long-press a product to enter a quantity. Use the payment screen for simulations only. This checkout does not write to the legacy sample receipts or item manager. No persistent inventory or payment processing.
 
-On the `develop` branch, all previous app logic, screens, models, persistence, and tests have been removed so we can focus strictly on rebuilding the UI step by step starting from the main **Ticket** screen.
+Run ./build_apk.sh with SDK 35 and JDK 17. The script uses a separate preview package so an existing SwiftPOS app can remain installed. GitHub Actions runs the tests and builds the preview on pushes to gpt.
 
-## Current Screen
-- Green top app bar with hamburger menu, **Ticket** title, receipt count badge (`0`), notification bell, add-customer icon, and overflow menu
-- Olive-green **CHARGE / `₹0.00`** banner button
-- **All items** category dropdown strip with vertical divider and search icon
-- Item row: **Black Tea** thumbnail, label, and **`₹12.00`** price
-
-## Build APK
-```bash
-./build_apk.sh
-```
-Outputs `dist/SwiftPOS-v1.0.apk`.
-
-*(The previous full feature prototype remains preserved on the `main` branch.)*
+[Market review and validation plan](docs/kerala-pos-ux.md)

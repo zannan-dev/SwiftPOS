@@ -1,0 +1,39 @@
+name: Build SwiftPOS UI preview
+on:
+  push:
+    branches:
+      - gpt
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Ensure Android SDK 35
+        shell: bash
+        run: |
+          export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          if [[ ! -x "$ANDROID_HOME/build-tools/35.0.0/aapt2" || ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ]]; then
+            sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          fi
+      - name: Test checkout rules
+        run: |
+          mkdir -p build/test-classes
+          javac -d build/test-classes app/src/main/java/com/example/swiftpos/{Basket,CheckoutRules}.java tests/CheckoutRulesTest.java
+          java -cp build/test-classes com.example.swiftpos.CheckoutRulesTest
+      - name: Build APK
+        run: ./build_apk.sh
+      - name: Verify APK
+        run: |
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose dist/SwiftPOS-v1.0.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SwiftPOS-gpt-APK
+          path: dist/SwiftPOS-v1.0.apk
+          if-no-files-found: error

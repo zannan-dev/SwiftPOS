@@ -59,7 +59,109 @@ public class MainActivity extends Activity {
     private int currentScreen = SCREEN_SALES;
 
     // UI-only states
-    private int blackTeaQty = 0;
+    private final Basket basket = new Basket();
+    private android.widget.GridView menu;
+    private LinearLayout lines;
+    private final ArrayList<Integer> visibleItems = new ArrayList<>();
+    private final android.widget.BaseAdapter products = new android.widget.BaseAdapter() {
+        public int getCount() { return visibleItems.size(); }
+        public Object getItem(int position) { return visibleItems.get(position); }
+        public long getItemId(int position) { return visibleItems.get(position); }
+        public View getView(int position, View recycled, ViewGroup parent) {
+            int i = visibleItems.get(position);
+            LinearLayout card = new LinearLayout(MainActivity.this);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setBackgroundResource(basket.q[i] > 0 ? R.drawable.bg_counter_control : R.drawable.bg_counter_card);
+            card.setPadding(dp(12),dp(10),dp(12),dp(10));
+            TextView title = label(Basket.name[i],16,R.color.text_dark);
+            title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            card.addView(title);
+            card.addView(label(Basket.ml[i],13,R.color.icon_gray));
+            int left = basket.stock[i] - basket.q[i];
+            TextView price = label("₹" + Basket.price[i] + (basket.q[i]>0 ? "   × " + basket.q[i] : "   +"),18,R.color.drawer_active_green);
+            price.setPadding(0,dp(6),0,dp(2));
+            card.addView(price);
+            card.addView(label(left == 0 ? "Sold out" : Basket.sku[i]+" · "+left+" left",12,left<4?R.color.error_red:R.color.icon_gray));
+            card.setAlpha(left==0 ? .68f : 1f);
+            return card;
+        }
+    };
+    private TextView label(String text, int size, int color) {
+        TextView v=new TextView(this);
+        v.setText(text); v.setTextSize(size); v.setTextColor(getColor(color));
+        return v;
+    }
+    private void mountMenu() {
+        menu = new android.widget.GridView(this);
+        menu.setHorizontalSpacing(dp(8)); menu.setVerticalSpacing(dp(8));
+        menu.setPadding(0,0,0,dp(10)); menu.setClipToPadding(false);
+        menu.setAdapter(products);
+        menu.setOnItemClickListener((p,v,n,id) -> changeItem((int)id,1));
+        menu.setOnItemLongClickListener((p,v,n,id) -> {
+            int i=(int)id;
+            EditText input = new EditText(this);
+            input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+            input.setText(String.valueOf(basket.q[i])); input.setSelectAllOnFocus(true);
+            android.app.AlertDialog d=new android.app.AlertDialog.Builder(this)
+                .setTitle(Basket.name[i]).setMessage("Quantity in cart · 0 to "+basket.stock[i])
+                .setView(input).setNegativeButton("Cancel",null).setPositiveButton("Set quantity",null).show();
+            d.getButton(-1).setOnClickListener(b -> {
+                try {
+                    int target=Integer.parseInt(input.getText().toString());
+                    if (target>=0 && target<=basket.stock[i]) {
+                        changeItem(i,target-basket.q[i]); d.dismiss(); return;
+                    }
+                } catch (NumberFormatException ignored) {}
+                input.setError("Enter 0 to "+basket.stock[i]);
+            });
+            return true;
+        });
+        ((ViewGroup)itemsContainer).addView(menu,0,new android.widget.FrameLayout.LayoutParams(-1,-1));
+        lines=new LinearLayout(this); lines.setOrientation(LinearLayout.VERTICAL);
+        ((ViewGroup)(isTablet ? tabletTicketItemRow : ticketItemRow).getParent()).addView(lines,0);
+        isGridLayout=true;
+        if(!isTablet) {
+            salesCatDiscounts.setText("Snacks");
+            salesCatDiscounts.setOnClickListener(v->selectPhoneSalesCategory("Snacks"));
+            salesCatFavorites.setText("In cart");
+            salesCatFavorites.setOnClickListener(v->selectPhoneSalesCategory("In cart"));
+        } else {
+            catOptDiscounts.setText("Snacks");
+            catOptDiscounts.setOnClickListener(v->selectTabletCategory("Snacks"));
+        }
+    }
+    private void changeItem(int i,int delta) {
+        if(!basket.change(i,delta)) {
+            Toast.makeText(this,"Only "+basket.stock[i]+" available",Toast.LENGTH_SHORT).show();
+            return;
+        }
+        updateTicketUI();
+    }
+    private void drawCart() {
+        lines.removeAllViews();
+        if(basket.count()==0) lines.addView(label("   Add a product to start",14,R.color.icon_gray));
+        for(int i=0;i<basket.q.length;i++) {
+            if(basket.q[i]==0) continue;
+            final int index=i;
+            LinearLayout line=new LinearLayout(this);
+            line.setOrientation(LinearLayout.VERTICAL);
+            line.setPadding(dp(12),dp(10),dp(12),dp(6));
+            line.addView(label(Basket.name[i]+"  ·  ₹"+basket.q[i]*Basket.price[i],16,R.color.text_dark));
+            LinearLayout controls=new LinearLayout(this);
+            for(int delta:new int[]{-1,0,1}) {
+                TextView b=label(delta==0?String.valueOf(basket.q[i]):delta<0?"−":"+",17,R.color.drawer_active_green);
+                b.setGravity(Gravity.CENTER);
+                if(delta!=0) {
+                    b.setBackgroundResource(R.drawable.bg_counter_control);
+                    b.setContentDescription((delta<0?"Remove one ":"Add one ")+Basket.name[i]);
+                    b.setOnClickListener(v->changeItem(index,delta));
+                }
+                controls.addView(b,new LinearLayout.LayoutParams(0,dp(48),1));
+            }
+            line.addView(controls); lines.addView(line);
+        }
+    }
+
     private String blackTeaComment = "";
     private boolean isGridLayout = false;
     private boolean pendingGridLayout = false;
@@ -70,6 +172,9 @@ public class MainActivity extends Activity {
     private int splitLegsCount = 2;
     private final List<String> splitLegMethods = new ArrayList<>();
     private final List<Double> splitLegAmounts = new ArrayList<>();
+    private final List<Boolean> splitLegConfirmed = new ArrayList<>();
+    private EditText tabletSalesSearch;
+    private String lastDemoTender = "Cash";
 
     // Top bar / Sales views
     private View statusBarSpacer;
@@ -392,6 +497,11 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        if(savedInstanceState!=null && savedInstanceState.containsKey("cart")) {
+            System.arraycopy(savedInstanceState.getIntArray("cart"),0,basket.q,0,basket.q.length);
+            System.arraycopy(savedInstanceState.getIntArray("stock"),0,basket.stock,0,basket.stock.length);
+            basket.last=savedInstanceState.getInt("last");
+        }
         seedUiModels();
         bindViews();
         applyInsets();
@@ -406,10 +516,26 @@ public class MainActivity extends Activity {
             renderPhoneReceiptsList("");
         }
         wireEvents();
+        mountMenu();
+        wireCounterControls();
+        wirePaymentControls();
 
         showScreen(SCREEN_SALES);
         updateTicketUI();
         applyLayoutMode();
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putIntArray("cart",basket.q.clone());
+        out.putIntArray("stock",basket.stock.clone());
+        out.putInt("last",basket.last);
+        if(screenPaymentDone.getVisibility()==View.VISIBLE) {
+            int[] stock=basket.stock.clone();
+            for(int i=0;i<stock.length;i++)stock[i]-=basket.q[i];
+            out.putIntArray("stock",stock);
+            out.putIntArray("cart",new int[stock.length]);
+        }
     }
 
     private void bindViews() {
@@ -786,7 +912,7 @@ public class MainActivity extends Activity {
             }
             if (salesCategoryPopupCard != null) {
                 ViewGroup.MarginLayoutParams scp = (ViewGroup.MarginLayoutParams) salesCategoryPopupCard.getLayoutParams();
-                scp.topMargin = top + dp(162);
+                scp.topMargin = top + dp(120);
                 salesCategoryPopupCard.setLayoutParams(scp);
             }
 
@@ -834,7 +960,7 @@ public class MainActivity extends Activity {
 
         // Sales screen item taps (List + Grid)
         View.OnClickListener addTea = v -> {
-            blackTeaQty++;
+            changeItem(0,1);
             updateTicketUI();
         };
         rowBlackTea.setOnClickListener(addTea);
@@ -867,7 +993,7 @@ public class MainActivity extends Activity {
         });
         findViewById(R.id.btnAddItemConfirm).setOnClickListener(v -> {
             int qty = parseAddItemQty();
-            blackTeaQty += qty;
+            basket.change(0,qty);
             String comment = etAddItemComment.getText().toString().trim();
             if (!comment.isEmpty()) {
                 blackTeaComment = comment;
@@ -888,10 +1014,12 @@ public class MainActivity extends Activity {
 
         // CHARGE buttons -> open Payment screen
         View.OnClickListener openPayment = v -> {
-            if (blackTeaQty <= 0) return;
-            double total = blackTeaQty * BLACK_TEA_PRICE;
+            if (basket.count() <= 0) return;
+            hideKeyboard();
+            double total = (double) basket.total();
             tvPaymentDue.setText(fmtMoney(total));
             etCashReceived.setText(String.format(Locale.US, "%.2f", total));
+            refreshCashFeedback();
             screenPayment.setVisibility(View.VISIBLE);
         };
         if (btnCharge != null) btnCharge.setOnClickListener(openPayment);
@@ -961,21 +1089,21 @@ public class MainActivity extends Activity {
         // Overflow popup menu
         ticketMenuOverlay.setOnClickListener(v -> ticketMenuOverlay.setVisibility(View.GONE));
         findViewById(R.id.menuItemClearTicket).setOnClickListener(v -> {
-            if (blackTeaQty > 0) {
+            if (basket.count() > 0) {
                 ticketMenuOverlay.setVisibility(View.GONE);
                 dialogClearTicketOverlay.setVisibility(View.VISIBLE);
             }
         });
         findViewById(R.id.menuItemSync).setOnClickListener(v -> {
             ticketMenuOverlay.setVisibility(View.GONE);
-            Toast.makeText(this, "Synced", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Cloud sync is not available in this preview", Toast.LENGTH_SHORT).show();
         });
 
         // Clear ticket confirmation dialog
         dialogClearTicketOverlay.setOnClickListener(v -> dialogClearTicketOverlay.setVisibility(View.GONE));
         findViewById(R.id.btnClearCancel).setOnClickListener(v -> dialogClearTicketOverlay.setVisibility(View.GONE));
         findViewById(R.id.btnClearConfirm).setOnClickListener(v -> {
-            blackTeaQty = 0;
+            basket.clear();
             blackTeaComment = "";
             updateTicketUI();
             dialogClearTicketOverlay.setVisibility(View.GONE);
@@ -992,15 +1120,15 @@ public class MainActivity extends Activity {
         });
         findViewById(R.id.btnPayCash).setOnClickListener(v -> {
             hideKeyboard(etCashReceived);
-            double total = blackTeaQty * BLACK_TEA_PRICE;
-            double tendered = parseMoney(etCashReceived.getText().toString(), total);
-            double change = Math.max(0.0, tendered - total);
-            showPaymentDone(total, true, change);
+            double total = (double) basket.total();
+            long due = Math.round(total * 100);
+            long tendered = CheckoutRules.parsePaise(etCashReceived.getText().toString());
+            if (tendered < due) { refreshCashFeedback(); return; }
+            lastDemoTender = "Cash";
+            showPaymentDone(total, true, (tendered - due) / 100.0);
         });
         findViewById(R.id.btnPayCard).setOnClickListener(v -> {
-            hideKeyboard(etCashReceived);
-            double total = blackTeaQty * BLACK_TEA_PRICE;
-            showPaymentDone(total, false, 0.0);
+            confirmDemoTender("Card");
         });
 
         // Split payment screen
@@ -1024,18 +1152,25 @@ public class MainActivity extends Activity {
         });
         btnSplitDone.setOnClickListener(v -> {
             hideKeyboard();
-            double total = blackTeaQty * BLACK_TEA_PRICE;
+            if (remainingSplitPaise() != 0) return;
+            lastDemoTender = "Split";
+            double total = (double) basket.total();
             showPaymentDone(total, false, 0.0);
         });
 
         // Payment Done screen
         findViewById(R.id.btnSendEmail).setOnClickListener(v -> {
             hideKeyboard(etReceiptEmail);
-            Toast.makeText(this, "Receipt sent", Toast.LENGTH_SHORT).show();
+            android.content.Intent share = new android.content.Intent(android.content.Intent.ACTION_SEND);
+            share.setType("text/plain");
+            share.putExtra(android.content.Intent.EXTRA_TEXT, "SwiftPOS demonstration receipt (not a tax invoice)\n" + basket.receipt() + "Total " + fmtMoney((double) basket.total()) + "\nTender: " + lastDemoTender);
+            startActivity(android.content.Intent.createChooser(share, "Share demo receipt"));
         });
         findViewById(R.id.btnNewSale).setOnClickListener(v -> {
             hideKeyboard();
-            blackTeaQty = 0;
+            basket.finish();
+            if (isTablet) selectTabletCategory("All items"); else selectPhoneSalesCategory("All items");
+            (isTablet ? tabletSalesSearch : etSalesSearch).setText("");
             blackTeaComment = "";
             updateTicketUI();
             screenPaymentDone.setVisibility(View.GONE);
@@ -1385,21 +1520,25 @@ public class MainActivity extends Activity {
     private void resetSplitAmounts() {
         splitLegMethods.clear();
         splitLegAmounts.clear();
-        double total = blackTeaQty * BLACK_TEA_PRICE;
+        splitLegConfirmed.clear();
+        double total = (double) basket.total();
         double part = Math.round((total / splitLegsCount) * 100.0) / 100.0;
         double assigned = 0;
         for (int i = 0; i < splitLegsCount; i++) {
             splitLegMethods.add("Cash");
             double amt = (i == splitLegsCount - 1) ? Math.max(0, total - assigned) : part;
             splitLegAmounts.add(amt);
+            splitLegConfirmed.add(false);
             assigned += amt;
         }
     }
 
     private void renderSplitRows() {
-        double total = blackTeaQty * BLACK_TEA_PRICE;
+        double total = (double) basket.total();
         tvSplitCount.setText(String.valueOf(splitLegsCount));
-        tvSplitRemaining.setText("Remaining " + fmtMoney(total));
+        tvSplitRemaining.setText("Remaining " + fmtMoney(remainingSplitPaise() / 100.0));
+        btnSplitDone.setEnabled(remainingSplitPaise() == 0);
+        btnSplitDone.setAlpha(remainingSplitPaise() == 0 ? 1f : 0.45f);
         btnSplitMinus.setTextColor(getColor(splitLegsCount > 2 ? R.color.icon_gray : R.color.disabled_gray));
         splitRowsContainer.removeAllViews();
 
@@ -1433,7 +1572,7 @@ public class MainActivity extends Activity {
             dropCol.setOrientation(LinearLayout.VERTICAL);
             LinearLayout.LayoutParams dcp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
             dcp.leftMargin = dp(14);
-            dcp.rightMargin = dp(96);
+            dcp.rightMargin = dp(12);
 
             LinearLayout dropInner = new LinearLayout(this);
             dropInner.setOrientation(LinearLayout.HORIZONTAL);
@@ -1450,7 +1589,9 @@ public class MainActivity extends Activity {
             arr.setImageResource(R.drawable.ic_arrow_drop_down);
             dropInner.addView(arr, new LinearLayout.LayoutParams(dp(20), dp(20)));
             dropInner.setOnClickListener(v -> {
-                String next = "Cash".equals(splitLegMethods.get(idx)) ? "Card" : "Cash";
+                if (splitLegConfirmed.get(idx)) return;
+                String current = splitLegMethods.get(idx);
+                String next = "Cash".equals(current) ? "Card" : ("Card".equals(current) ? "UPI" : "Cash");
                 splitLegMethods.set(idx, next);
                 tvMethod.setText(next);
             });
@@ -1484,13 +1625,18 @@ public class MainActivity extends Activity {
             amtRow.addView(amtCol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
 
             TextView chargeBtn = new TextView(this);
-            chargeBtn.setText("CHARGE");
+            chargeBtn.setText(splitLegConfirmed.get(idx) ? "Confirmed" : "Confirm");
             chargeBtn.setTextColor(Color.WHITE);
             chargeBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
             chargeBtn.setGravity(Gravity.CENTER);
             chargeBtn.setBackgroundResource(R.drawable.bg_charge_btn);
-            chargeBtn.setOnClickListener(v -> Toast.makeText(this, "Charged " + fmtMoney(splitLegAmounts.get(idx)), Toast.LENGTH_SHORT).show());
-            LinearLayout.LayoutParams cbp = new LinearLayout.LayoutParams(dp(92), dp(38));
+            chargeBtn.setEnabled(!splitLegConfirmed.get(idx));
+            chargeBtn.setAlpha(splitLegConfirmed.get(idx) ? 0.55f : 1f);
+            chargeBtn.setOnClickListener(v -> {
+                splitLegConfirmed.set(idx, true);
+                renderSplitRows();
+            });
+            LinearLayout.LayoutParams cbp = new LinearLayout.LayoutParams(dp(102), dp(48));
             cbp.leftMargin = dp(16);
             amtRow.addView(chargeBtn, cbp);
             wrap.addView(amtRow, arp);
@@ -1527,6 +1673,11 @@ public class MainActivity extends Activity {
     private void selectTabletBottomTab(boolean page1Active) {
         if (!isTablet) return;
         tabletOnPage1 = page1Active;
+        if(menu!=null)menu.setVisibility(page1Active?View.GONE:View.VISIBLE);
+        View searchField = findViewById(R.id.tabletSearchField);
+        if (searchField != null) searchField.setVisibility(page1Active ? View.GONE : View.VISIBLE);
+        TextView empty = findViewById(R.id.tvTabletEmptySearch);
+        if (empty != null) empty.setVisibility(View.GONE);
         int green = getColor(R.color.drawer_active_green);
         int gray = getColor(R.color.icon_gray);
         indicatorPage1.setBackgroundColor(page1Active ? green : Color.TRANSPARENT);
@@ -1619,7 +1770,7 @@ public class MainActivity extends Activity {
 
                     cell.setOnClickListener(v -> {
                         if (!tabletSetupMode) {
-                            blackTeaQty++;
+                            changeItem(0,1);
                             updateTicketUI();
                         }
                     });
@@ -1665,6 +1816,8 @@ public class MainActivity extends Activity {
         if (!isTablet) return;
         tabletSetupMode = true;
         tabletOnPage1 = true;
+        View searchField = findViewById(R.id.tabletSearchField);
+        if (searchField != null) searchField.setVisibility(View.GONE);
         tabletGridTooltip.setVisibility(View.GONE);
         tvTabletAllItems.setText(page1Name);
         ivTabletAllDrop.setVisibility(View.GONE);
@@ -1695,13 +1848,14 @@ public class MainActivity extends Activity {
     private void selectTabletCategory(String category) {
         selectedTabletCategory = category;
         tvTabletAllItems.setText(category);
+        applyLayoutMode();
         tabletCategoryPopupOverlay.setVisibility(View.GONE);
     }
 
     private void refreshCategoryPopupHighlight() {
         int active = getColor(R.color.drawer_active_bg);
         catOptAllItems.setBackgroundColor("All items".equals(selectedTabletCategory) ? active : Color.TRANSPARENT);
-        catOptDiscounts.setBackgroundColor("Discounts".equals(selectedTabletCategory) ? active : Color.TRANSPARENT);
+        catOptDiscounts.setBackgroundColor("Snacks".equals(selectedTabletCategory) ? active : Color.TRANSPARENT);
         catOptBeverages.setBackgroundColor("Beverages".equals(selectedTabletCategory) ? active : Color.TRANSPARENT);
     }
 
@@ -1744,8 +1898,21 @@ public class MainActivity extends Activity {
             tabletPageGridHost.setVisibility(View.VISIBLE);
             return;
         }
-        rowBlackTea.setVisibility(isGridLayout ? View.GONE : View.VISIBLE);
-        tileBlackTeaGrid.setVisibility(isGridLayout ? View.VISIBLE : View.GONE);
+        String category = isTablet ? selectedTabletCategory : selectedPhoneSalesCategory;
+        EditText search = isTablet ? tabletSalesSearch : etSalesSearch;
+        String query = search == null ? "" : search.getText().toString();
+        if (menu==null) return;
+        menu.setVisibility(View.VISIBLE);
+        menu.setNumColumns(isGridLayout ? android.widget.GridView.AUTO_FIT : 1);
+        menu.setColumnWidth(dp(136));
+        visibleItems.clear();
+        for (int i=0;i<Basket.name.length;i++) if(basket.matches(i,query,category))visibleItems.add(i);
+        products.notifyDataSetChanged();
+        boolean match=!visibleItems.isEmpty();
+        rowBlackTea.setVisibility(View.GONE);
+        tileBlackTeaGrid.setVisibility(View.GONE);
+        TextView empty = isTablet ? findViewById(R.id.tvTabletEmptySearch) : tvSalesEmptySearch;
+        if (empty != null) empty.setVisibility(match ? View.GONE : View.VISIBLE);
     }
 
     private void populateCountryList() {
@@ -1801,7 +1968,7 @@ public class MainActivity extends Activity {
     }
 
     private void openTicketMenu() {
-        boolean hasItems = blackTeaQty > 0;
+        boolean hasItems = basket.count() > 0;
         tvMenuClearTicket.setTextColor(getColor(hasItems ? R.color.text_dark : R.color.disabled_gray));
         ivMenuClearTicket.setColorFilter(getColor(hasItems ? R.color.icon_gray : R.color.disabled_gray));
         ticketMenuOverlay.setVisibility(View.VISIBLE);
@@ -1860,57 +2027,163 @@ public class MainActivity extends Activity {
         if (focus != null) focus.clearFocus();
     }
 
+    private void setCounterEnabled(View view, boolean available) {
+        if (view == null) return;
+        view.setEnabled(available);
+        view.setAlpha(available ? 1f : 0.5f);
+    }
+
+    private void wireCounterControls() {
+        TextView quantity = findViewById(R.id.tvCounterQuantity);
+        View plus = findViewById(R.id.btnCartPlus);
+        View minus = findViewById(R.id.btnCartMinus);
+        View review = findViewById(R.id.btnReviewCart);
+        if (plus != null) plus.setOnClickListener(v -> {
+            changeItem(basket.last,1);
+            updateTicketUI();
+        });
+        if (minus != null) minus.setOnClickListener(v -> {
+            changeItem(basket.last,-1);
+            if (basket.count() == 0) blackTeaComment = "";
+            updateTicketUI();
+        });
+        View.OnClickListener openCart = v -> {
+            if (basket.count() > 0 && !isTablet) {
+                hideKeyboard();
+                updateTicketUI();
+                screenTicketDetail.setVisibility(View.VISIBLE);
+            }
+        };
+        if (review != null) review.setOnClickListener(openCart);
+        if (quantity != null && !isTablet) quantity.setOnClickListener(openCart);
+        if (tvBlackTeaName != null) tvBlackTeaName.setText("Black Tea\nTEA-001");
+        tabletSalesSearch = findViewById(R.id.etTabletSalesSearch);
+        if (isTablet && tabletSalesSearch != null) {
+            tabletSalesSearch.addTextChangedListener(new TextWatcher() {
+                @Override public void beforeTextChanged(CharSequence a, int b, int c, int d) {}
+                @Override public void onTextChanged(CharSequence a, int b, int c, int d) { applyLayoutMode(); }
+                @Override public void afterTextChanged(Editable a) {}
+            });
+            btnTabletSearch.setOnClickListener(v -> {
+                selectTabletBottomTab(false);
+                tabletSalesSearch.requestFocus();
+                showKeyboard(tabletSalesSearch);
+            });
+            findViewById(R.id.btnTabletSearchClear).setOnClickListener(v -> {
+                tabletSalesSearch.setText("");
+                hideKeyboard(tabletSalesSearch);
+            });
+        }
+        EditText search = isTablet ? tabletSalesSearch : etSalesSearch;
+        if (search != null) search.setOnEditorActionListener((v, action, event) -> {
+            boolean enter = event != null && event.getKeyCode() == android.view.KeyEvent.KEYCODE_ENTER
+                    && event.getAction() == android.view.KeyEvent.ACTION_DOWN;
+            if (action == android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH || enter) {
+                if (basket.exact(search.getText().toString())>=0) {
+                    // Keyboard-wedge barcode scanners may emit the SKU followed by Enter.
+                    if (isTablet) { selectedTabletCategory = "All items"; tvTabletAllItems.setText(selectedTabletCategory); }
+                    else { selectedPhoneSalesCategory = "All items"; tvAllItemsFilter.setText(selectedPhoneSalesCategory); }
+                    changeItem(basket.exact(search.getText().toString()),1);
+                    search.setText("");
+                    updateTicketUI();
+                    return true;
+                }
+                hideKeyboard(search);
+                return true;
+            }
+            return false;
+        });
+    }
+
+    private void wirePaymentControls() {
+        findViewById(R.id.btnCashExact).setOnClickListener(v -> setCashTender((double) basket.total()));
+        findViewById(R.id.btnCash100).setOnClickListener(v -> setCashTender(100));
+        findViewById(R.id.btnCash500).setOnClickListener(v -> setCashTender(500));
+        findViewById(R.id.btnPayUpi).setOnClickListener(v -> confirmDemoTender("UPI"));
+        etCashReceived.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence a, int b, int c, int d) {}
+            @Override public void onTextChanged(CharSequence a, int b, int c, int d) { refreshCashFeedback(); }
+            @Override public void afterTextChanged(Editable a) {}
+        });
+    }
+
+    private void setCashTender(double amount) {
+        etCashReceived.setText(String.format(Locale.US, "%.2f", amount));
+        hideKeyboard(etCashReceived);
+    }
+
+    private void refreshCashFeedback() {
+        TextView feedback = findViewById(R.id.tvCashFeedback);
+        View cash = findViewById(R.id.btnPayCash);
+        if (feedback == null || cash == null) return;
+        long due = Math.round((double) basket.total() * 100);
+        long received = CheckoutRules.parsePaise(etCashReceived.getText().toString());
+        boolean valid = due > 0 && received >= due;
+        feedback.setText(received < 0 ? "Enter a valid cash amount" :
+                valid ? "Change " + fmtMoney((received - due) / 100.0) :
+                        "Cash still due " + fmtMoney((due - received) / 100.0));
+        feedback.setTextColor(getColor(valid ? R.color.drawer_active_green : R.color.error_red));
+        setCounterEnabled(cash, valid);
+    }
+
+    private long remainingSplitPaise() {
+        long remaining = Math.round((double) basket.total() * 100);
+        for (int i = 0; i < splitLegAmounts.size(); i++) {
+            if (splitLegConfirmed.get(i)) remaining -= Math.round(splitLegAmounts.get(i) * 100);
+        }
+        return Math.max(0, remaining);
+    }
+
+    private void confirmDemoTender(String method) {
+        hideKeyboard(etCashReceived);
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("Record demo " + method + " payment?")
+                .setMessage("This records a demonstration tender only. SwiftPOS does not process or verify " + method + " payments.")
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Confirm demo", (dialog, which) -> {
+                    lastDemoTender = method;
+                    showPaymentDone((double) basket.total(), false, 0);
+                }).show();
+    }
+
     private void updateTicketUI() {
-        double total = blackTeaQty * BLACK_TEA_PRICE;
+        double total = (double) basket.total();
         String totalStr = fmtMoney(total);
-        String qtyStr = String.valueOf(blackTeaQty);
+        String qtyStr = String.valueOf(basket.count());
+        if(!isTablet)((TextView)findViewById(R.id.btnReviewCart)).setText(basket.count()==0?"Review cart":"Cart ("+qtyStr+")");
         boolean hasComment = blackTeaComment != null && !blackTeaComment.isEmpty();
 
         if (tvTicketCount != null) tvTicketCount.setText(qtyStr);
         if (tvChargeAmount != null) tvChargeAmount.setText(totalStr);
+        TextView quantity = findViewById(R.id.tvCounterQuantity);
+        if (quantity != null) quantity.setText(basket.count() == 0 ? "Empty cart" : Basket.name[basket.last]+" × "+basket.q[basket.last]);
+        if (btnTabletCharge != null) btnTabletCharge.setText("Pay " + totalStr);
+        View minus = findViewById(R.id.btnCartMinus);
+        View plus = findViewById(R.id.btnCartPlus);
+        View review = findViewById(R.id.btnReviewCart);
+        setCounterEnabled(minus, basket.count() > 0);
+        setCounterEnabled(plus, basket.count() > 0 && basket.q[basket.last] < basket.stock[basket.last]);
+        setCounterEnabled(review, basket.count() > 0);
 
         tvDetailTicketCount.setText(qtyStr);
         tvDetailTotal.setText(totalStr);
         tvDetailChargeAmount.setText(totalStr);
 
-        if (blackTeaQty > 0) {
-            ticketItemRow.setVisibility(View.VISIBLE);
-            ticketItemDivider.setVisibility(View.VISIBLE);
-            tvDetailItemQty.setText("x " + blackTeaQty);
-            tvDetailItemTotal.setText(totalStr);
-            if (tvDetailItemComment != null) {
-                tvDetailItemComment.setText(blackTeaComment);
-                tvDetailItemComment.setVisibility(hasComment ? View.VISIBLE : View.GONE);
-            }
-        } else {
-            ticketItemRow.setVisibility(View.GONE);
-            ticketItemDivider.setVisibility(View.GONE);
-            if (tvDetailItemComment != null) tvDetailItemComment.setVisibility(View.GONE);
-        }
-
-        if (isTablet) {
+        ticketItemRow.setVisibility(View.GONE);
+        ticketItemDivider.setVisibility(View.GONE);
+        if(tvDetailItemComment!=null)tvDetailItemComment.setVisibility(View.GONE);
+        if(isTablet){
+            tabletTicketItemRow.setVisibility(View.GONE);
+            tabletTicketItemDivider.setVisibility(View.GONE);
             tvTabletTotal.setText(totalStr);
-            if (blackTeaQty > 0) {
-                tabletTicketItemRow.setVisibility(View.VISIBLE);
-                tabletTicketItemDivider.setVisibility(View.VISIBLE);
-                tvTabletItemQty.setText("x " + blackTeaQty);
-                tvTabletItemTotal.setText(totalStr);
-                if (tvTabletItemComment != null) {
-                    tvTabletItemComment.setText(blackTeaComment);
-                    tvTabletItemComment.setVisibility(hasComment ? View.VISIBLE : View.GONE);
-                }
-            } else {
-                tabletTicketItemRow.setVisibility(View.GONE);
-                tabletTicketItemDivider.setVisibility(View.GONE);
-                if (tvTabletItemComment != null) tvTabletItemComment.setVisibility(View.GONE);
-            }
         }
-
+        if(lines!=null)drawCart();
+        if(menu!=null)applyLayoutMode();
         updateChargeButtonsState();
     }
 
     private void updateChargeButtonsState() {
-        boolean hasItems = blackTeaQty > 0;
+        boolean hasItems = basket.count() > 0;
         int textColor = hasItems ? Color.WHITE : getColor(R.color.charge_btn_text_disabled);
 
         applyChargeButtonStyle(btnCharge, hasItems);
@@ -2384,51 +2657,36 @@ public class MainActivity extends Activity {
 
     // --- Phone Home Screen Search & Category Dropdown ---
     private void openPhoneSalesSearch() {
-        salesFilterBar.setVisibility(View.GONE);
-        salesSearchBar.setVisibility(View.VISIBLE);
-        etSalesSearch.setText("");
-        etSalesSearch.requestFocus();
-        applyPhoneSalesSearchFilter("");
-        showKeyboard(etSalesSearch);
+        if (etSalesSearch != null) {
+            etSalesSearch.requestFocus();
+            showKeyboard(etSalesSearch);
+        }
     }
 
     private void closePhoneSalesSearch() {
-        hideKeyboard(etSalesSearch);
-        if (etSalesSearch != null) etSalesSearch.setText("");
-        if (salesSearchBar != null) salesSearchBar.setVisibility(View.GONE);
-        if (salesFilterBar != null) salesFilterBar.setVisibility(View.VISIBLE);
-        if (tvSalesEmptySearch != null) tvSalesEmptySearch.setVisibility(View.GONE);
+        if (etSalesSearch != null) {
+            etSalesSearch.setText("");
+            hideKeyboard(etSalesSearch);
+        }
         applyLayoutMode();
     }
 
     private void applyPhoneSalesSearchFilter(String rawQuery) {
-        String q = rawQuery == null ? "" : rawQuery.trim().toLowerCase(Locale.US);
-        if (q.isEmpty()) {
-            // Match hyzytq.png: empty white list area when search just opened
-            rowBlackTea.setVisibility(View.GONE);
-            tileBlackTeaGrid.setVisibility(View.GONE);
-            tvSalesEmptySearch.setVisibility(View.GONE);
-        } else if ("black tea".contains(q)) {
-            tvSalesEmptySearch.setVisibility(View.GONE);
-            applyLayoutMode();
-        } else {
-            rowBlackTea.setVisibility(View.GONE);
-            tileBlackTeaGrid.setVisibility(View.GONE);
-            tvSalesEmptySearch.setVisibility(View.VISIBLE);
-        }
+        applyLayoutMode();
     }
 
     private void selectPhoneSalesCategory(String category) {
         selectedPhoneSalesCategory = category;
         if (tvAllItemsFilter != null) tvAllItemsFilter.setText(category);
+        applyLayoutMode();
         salesCategoryPopupOverlay.setVisibility(View.GONE);
     }
 
     private void refreshSalesCategoryPopupHighlight() {
         int active = getColor(R.color.drawer_active_bg);
         salesCatAllItems.setBackgroundColor("All items".equals(selectedPhoneSalesCategory) ? active : Color.TRANSPARENT);
-        salesCatFavorites.setBackgroundColor("Favorites".equals(selectedPhoneSalesCategory) ? active : Color.TRANSPARENT);
-        salesCatDiscounts.setBackgroundColor("Discounts".equals(selectedPhoneSalesCategory) ? active : Color.TRANSPARENT);
+        salesCatFavorites.setBackgroundColor("In cart".equals(selectedPhoneSalesCategory) ? active : Color.TRANSPARENT);
+        salesCatDiscounts.setBackgroundColor("Snacks".equals(selectedPhoneSalesCategory) ? active : Color.TRANSPARENT);
         salesCatBeverages.setBackgroundColor("Beverages".equals(selectedPhoneSalesCategory) ? active : Color.TRANSPARENT);
     }
 
@@ -2786,7 +3044,7 @@ public class MainActivity extends Activity {
                 break;
             case SCREEN_SALES:
             default:
-                tvTitle.setText(R.string.title_ticket);
+                tvTitle.setText("Checkout");
                 break;
         }
     }
@@ -2913,8 +3171,10 @@ public class MainActivity extends Activity {
             screenTicketDetail.setVisibility(View.GONE);
         } else if (drawerOpen) {
             closeDrawer();
-        } else if (currentScreen == SCREEN_SALES && salesSearchBar != null && salesSearchBar.getVisibility() == View.VISIBLE) {
+        } else if (currentScreen == SCREEN_SALES && etSalesSearch != null && etSalesSearch.hasFocus()) {
             closePhoneSalesSearch();
+        } else if (currentScreen == SCREEN_SALES && tabletSalesSearch != null && tabletSalesSearch.hasFocus()) {
+            hideKeyboard(tabletSalesSearch);
         } else if (currentScreen == SCREEN_RECEIPTS && etPhoneReceiptSearch != null && etPhoneReceiptSearch.hasFocus()) {
             hideKeyboard(etPhoneReceiptSearch);
         } else if (currentScreen == SCREEN_RECEIPTS && etTabletReceiptSearch != null && etTabletReceiptSearch.hasFocus()) {

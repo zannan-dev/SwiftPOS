@@ -31,6 +31,7 @@ echo "[2/6] Linking resources and generating R.java..."
     -I "$ANDROID_JAR" \
     --manifest "$MANIFEST" \
     --java "$GEN_DIR" \
+    --rename-manifest-package com.example.swiftpos.preview \
     --min-sdk-version 24 \
     --target-sdk-version 35 \
     --version-code 1 \
